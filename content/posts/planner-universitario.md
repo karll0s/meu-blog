@@ -2,13 +2,13 @@
 title: "Planner Universitário: o app que fiz pra organizar minha faculdade"
 date: 2027-01-01
 draft: false
-description: "Como criei o Planner Universitário, um app web pra organizar matérias, horários, tarefas e notas — e a reorganização mobile-first que fiz nele."
-tags: ["react", "firebase", "web", "produtividade", "projetos"]
+description: "Como criei o Planner Universitário, um app web e Android pra organizar matérias, horários, tarefas e notas — e a reorganização mobile-first que fiz nele."
+tags: ["react", "firebase", "web", "android", "produtividade", "projetos"]
 categories: ["Projetos"]
 author: "Karllos"
 showToc: true
 TocOpen: true
-summary: "Um app web pra organizar a vida na faculdade: matérias, horários, tarefas e notas num lugar só, pensado primeiro pro celular."
+summary: "Um app web e Android pra organizar a vida na faculdade: matérias, horários, tarefas e notas num lugar só, pensado primeiro pro celular."
 cover:
   image: "/meu-blog/img/planner.png"
   alt: "Planner Universitário"
@@ -19,7 +19,8 @@ num lugar, e a cabeça tentando juntar tudo. Eu cansei de depender de planilha
 e bloco de notas, então fiz meu próprio app: o **Planner Universitário**.
 
 Ele está no ar em
-[karll0s.github.io/planner-faculdade](https://karll0s.github.io/planner-faculdade/)
+[karll0s.github.io/planner-faculdade](https://karll0s.github.io/planner-faculdade/),
+tem [APK pra Android](https://github.com/karll0s/planner-faculdade/releases/download/android/planner-universitario.apk)
 e o código é aberto no
 [GitHub](https://github.com/karll0s/planner-faculdade).
 
@@ -57,6 +58,15 @@ Não tem servidor próprio pra manter, não tem custo de hospedagem, e consigo
 abrir de qualquer lugar: no notebook em casa ou no celular no caminho pra
 faculdade.
 
+E agora ele também é um **app Android de verdade**: empacotei o mesmo código
+com [Capacitor](https://capacitorjs.com/) e o APK é compilado
+automaticamente pelo GitHub Actions a cada atualização, publicado na
+[release do repositório](https://github.com/karll0s/planner-faculdade/releases/tag/android).
+É o mesmo app, com a mesma conta e os mesmos dados sincronizando entre o
+site e o celular. Por enquanto o APK é assinado com a chave de debug do CI
+(atualizar pode pedir desinstalar antes, sem perder os dados); assinatura de
+release e Play Store ficam pra depois.
+
 ## De "UFC Planner" pra "Planner Universitário"
 
 O app nasceu com o nome da minha universidade, mas nada nele é específico da
@@ -86,5 +96,6 @@ quebra é um projeto real pra praticar React, Firebase e deploy contínuo —
 bem melhor que tutorial.
 
 Se você também estuda e quer testar, é só
-[criar uma conta](https://karll0s.github.io/planner-faculdade/). E se tiver
-ideia de melhoria, o repositório está aberto.
+[criar uma conta](https://karll0s.github.io/planner-faculdade/) no site ou
+[baixar o APK](https://github.com/karll0s/planner-faculdade/releases/download/android/planner-universitario.apk)
+pro Android. E se tiver ideia de melhoria, o repositório está aberto.
