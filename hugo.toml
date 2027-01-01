@@ -50,3 +50,6 @@ enableEmoji = true
     name = "Sobre"
     url = "/sobre/"
     weight = 5
+
+[params.author]
+  name = "Karllos"
