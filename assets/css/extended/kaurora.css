@@ -2,3 +2,23 @@
 .dark { --theme: #060A14; --entry: #0A1226; }
 a { color: #2DD4BF; }
 .post-title, .entry-header h2 { color: #fff; }
+
+/* Mobile-first */
+html { -webkit-text-size-adjust: 100%; }
+body { font-size: 17px; line-height: 1.65; }
+.main { padding: 0 16px; }
+.post-entry { border-radius: 16px; padding: 18px; }
+.entry-cover img, .post-single .entry-cover img { border-radius: 14px; }
+#menu a { padding: 10px 8px; }
+.post-content img { border-radius: 14px; max-width: 100%; height: auto; }
+.post-content pre { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+.post-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+.shots img { width: 240px; border: 1px solid var(--border); }
+.shots figcaption { font-size: 0.85em; color: var(--secondary); margin-top: 6px; }
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+  .shots { overflow-x: visible; justify-content: center; }
+  .shots img { width: 260px; }
+}
