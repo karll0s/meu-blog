@@ -1,0 +1,107 @@
+# Compila o APK Android (Capacitor) e publica na release fixa "android",
+# para o link de download ser estável:
+# https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk
+#
+# O app carrega o site ao vivo (server.url no capacitor.config.json),
+# então post novo aparece sem precisar de APK novo. A pasta android/
+# não fica no repositório: é gerada aqui com `cap add android`.
+# Assinatura: debug keystore do CI (instalável por sideload). Como a
+# chave muda a cada compilação, atualizar pode exigir desinstalar antes;
+# assinatura de release/Play Store é passo futuro.
+name: Android (APK)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar projeto Android
+        run: npx cap add android
+
+      # Ícones a partir de resources/icon.png (1024x1024).
+      - name: Gerar ícones do app
+        run: |
+          npm install --no-save --package-lock=false @capacitor/assets@4
+          npx capacitor-assets generate --android
+
+      - name: Sincronizar assets e plugins
+        run: npx cap sync android
+
+      - name: Aplicar versão do package.json
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          VERSION_CODE="$(node -p "const [a,b,c]=require('./package.json').version.split('.').map(Number); a*10000+b*100+c")"
+          echo "Versão $VERSION (versionCode $VERSION_CODE)"
+          sed -i "s/versionCode 1/versionCode $VERSION_CODE/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      # Capacitor 9 compila com compileSdk 37.
+      - name: Instalar SDK Android 37
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Compilar APK (debug)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Renomear APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk simples-nerd.apk
+
+      - name: Publicar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: simples-nerd-apk
+          path: simples-nerd.apk
+
+      - name: Publicar APK na release "android"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          NOTES="APK do Simples Nerd v$VERSION (compilado do commit $GITHUB_SHA). O app carrega o blog ao vivo, então está sempre atualizado.
+
+          Assinado com a chave de debug do CI: ao atualizar, pode ser preciso desinstalar o app antes."
+          if gh release view android > /dev/null 2>&1; then
+            gh release upload android simples-nerd.apk --clobber
+            gh release edit android --title "Simples Nerd Android v$VERSION" --notes "$NOTES" --prerelease
+          else
+            gh release create android simples-nerd.apk \
+              --target "$GITHUB_SHA" \
+              --title "Simples Nerd Android v$VERSION" \
+              --notes "$NOTES" \
+              --prerelease
+          fi
