@@ -1,22 +1,53 @@
 ---
 title: "🐧 Guia Completo de Instalação do Arch Linux"
 date: 2025-12-13
+lastmod: 2027-01-01
 draft: false
+description: "Instalação manual do Arch Linux em UEFI, do particionamento ao ambiente gráfico (GNOME, KDE ou Hyprland), com pós-instalação e troubleshooting."
 tags: ["archlinux", "linux", "instalação", "guia"]
 categories: ["Linux"]
 author: "Karllos"
 showToc: true
 TocOpen: true
-summary: "Guia detalhado de instalação do Arch Linux do zero, explicando cada etapa com calma e profundidade."
+summary: "Guia detalhado e atualizado (jan/2027) de instalação manual do Arch Linux em UEFI: particionamento, base, bootloader, drivers atuais e ambiente gráfico — GNOME, KDE ou Hyprland."
 ---
 
 # 🐧 Guia Completo de Instalação do Arch Linux
 
 > **Atenção:** Este é um guia detalhado para instalação do Arch Linux do zero. Recomendado para usuários intermediários a avançados que desejam entender cada etapa do processo.
 
+> **Atualizado em janeiro de 2027:** drivers NVIDIA novos (`nvidia-open`), GNOME e KDE só com Wayland, seção do Hyprland completa e correções de comandos que não funcionavam no chroot.
+
+## Antes de começar
+
+- **Faça backup.** Este guia apaga o disco inteiro. Se for dual-boot com Windows, particione com muito mais cuidado e reutilize a partição EFI existente em vez de criar outra.
+- Baixe a ISO em [archlinux.org/download](https://archlinux.org/download/) e, se possível, verifique a assinatura PGP/checksum — ISO adulterada é um risco real.
+- Grave num pendrive (Ventoy, Rufus, balenaEtcher ou `dd`) e dê boot por ele.
+- **Desative o Secure Boot** no firmware: a ISO do Arch não é assinada e não inicializa com ele ligado.
+- Este guia assume **UEFI + GPT** (qualquer PC de ~2012 pra cá) e um disco só pro Arch.
+
+**Quer o caminho rápido?** A ISO traz o instalador guiado `archinstall`: conecte na rede (passos abaixo) e rode `archinstall`. Ele faz particionamento, pacotes, bootloader e usuário por menus. O resultado é o mesmo Arch — este guia segue o caminho manual porque entender cada etapa é o que te salva quando algo quebra depois.
+
 ## 📡 Configuração Inicial
 
 Quando você inicializa o Arch Linux pela primeira vez através da ISO, você é apresentado a um terminal. Aqui começamos a configurar o ambiente básico para a instalação.
+
+### Confirmar UEFI e relógio
+
+Antes de qualquer coisa, confirme que você deu boot em modo UEFI (este guia não cobre BIOS/CSM):
+
+```bash
+cat /sys/firmware/efi/fw_platform_size
+# 64 = UEFI 64-bit (o esperado)
+# "No such file or directory" = boot em BIOS/CSM: reinicie e escolha a entrada UEFI do pendrive
+```
+
+E confira o relógio — hora errada quebra a verificação de assinaturas dos pacotes:
+
+```bash
+timedatectl
+# "System clock synchronized: yes" é o esperado depois de conectar na rede
+```
 
 ### Teclado e Conectividade
 
@@ -29,7 +60,7 @@ loadkeys br-abnt2
 
 # Testar a conexão com a internet (essencial para continuar)
 # Use Ctrl+C para parar o ping após confirmar que funciona
-ping google.com
+ping -c 3 archlinux.org
 
 # Desbloquear o WiFi caso esteja bloqueado por software
 # Alguns laptops vêm com o WiFi bloqueado por padrão
@@ -101,20 +132,20 @@ cfdisk /dev/vda
 
 | Partição | Tamanho | Tipo | Uso | Explicação |
 | --- | --- | --- | --- | --- |
-| `/dev/vda1` | 256 MB | EFI System | Bootloader (GRUB) | Armazena os arquivos de inicialização do sistema |
-| `/dev/vda2` | 20 GB | Linux filesystem | Sistema (/) | Sistema operacional e programas instalados |
+| `/dev/vda1` | 512 MB | EFI System | Bootloader (GRUB) | Armazena os arquivos de inicialização do sistema |
+| `/dev/vda2` | 40 GB | Linux filesystem | Sistema (/) | Sistema operacional e programas instalados |
 | `/dev/vda3` | Restante | Linux filesystem | Home (/home) | Seus arquivos pessoais, documentos, configurações |
 | `/dev/vda4` | 8 GB | Linux swap | Swap | Memória virtual, importante para hibernação |
 
 **Explicando cada partição:**
 
-1. **EFI System (256 MB):** Necessária para sistemas UEFI modernos. É aqui que o GRUB (bootloader) será instalado. Sem ela, o sistema não inicializa.
+1. **EFI System (512 MB):** Necessária para sistemas UEFI modernos. É aqui que o GRUB (bootloader) será instalado. Sem ela, o sistema não inicializa.
   
-2. **Sistema / (20 GB):** O "C:" do Linux. Aqui ficam o kernel, bibliotecas do sistema, e programas. 20 GB é suficiente para a maioria dos casos, mas se você planeja instalar muitos programas, considere 40-50 GB.
+2. **Sistema / (40 GB):** O "C:" do Linux. Aqui ficam o kernel, bibliotecas do sistema, e programas. 20 GB aperta rápido com ambiente gráfico, cache do pacman e jogos; 40 GB é um tamanho confortável, 60 GB se você instala muita coisa.
   
 3. **Home (restante do disco):** Sua pasta pessoal. Separar o /home facilita reinstalações futuras - você pode reinstalar o sistema mantendo seus arquivos intactos.
   
-4. **Swap (8 GB):** Funciona como memória RAM extra quando a física enche. O tamanho ideal é igual à sua RAM se você quiser usar hibernação, caso contrário, 2-4 GB são suficientes.
+4. **Swap (8 GB):** Funciona como memória RAM extra quando a física enche. O tamanho ideal é igual à sua RAM se você quiser usar hibernação, caso contrário, 2-4 GB são suficientes. Alternativa moderna: pular a partição e usar **zram** (swap comprimida na RAM) com o pacote `zram-generator` — mas zram não serve pra hibernação.
   
 
 **Após criar todas as partições:**
@@ -273,6 +304,8 @@ reflector --country Brazil,US --latest 10 --sort rate --save /etc/pacman.d/mirro
 - `-u`: Atualizar todos os pacotes instalados
 - `-Syu`: Comando completo para atualizar todo o sistema
 
+**⚠️ Regra de ouro:** no sistema já instalado, **nunca** rode `pacman -Sy` sozinho e instale pacotes depois — isso é "partial upgrade" e quebra o Arch. Sempre atualize tudo junto com `pacman -Syu`. (Na ISO de instalação o `-Sy` é ok porque o ambiente é descartável.)
+
 ---
 
 ## 📦 Instalação Base do Sistema
@@ -282,7 +315,7 @@ Aqui vamos instalar os pacotes fundamentais do Arch Linux. Este é o coração d
 ```bash
 # Instalar os pacotes base do sistema
 # Este comando pode levar alguns minutos dependendo da sua conexão
-pacstrap /mnt base base-devel linux linux-lts linux-headers linux-lts-headers linux-firmware nano vim
+pacstrap /mnt base base-devel linux linux-lts linux-headers linux-lts-headers linux-firmware nano vim man-db man-pages
 ```
 
 **Entendendo cada pacote:**
@@ -304,6 +337,10 @@ pacstrap /mnt base base-devel linux linux-lts linux-headers linux-lts-headers li
 - **nano:** Editor de texto simples e amigável para iniciantes.
   
 - **vim:** Editor de texto poderoso para usuários avançados.
+
+- **man-db / man-pages:** As páginas de manual (`man pacman`, `man fstab`...). Não vêm por padrão e fazem falta na hora do aperto.
+
+> O `sudo` já vem dentro do `base-devel`, então não precisa listar separado.
   
 
 **Por que instalar dois kernels?** Se uma atualização do kernel principal causar problemas (driver incompatível, bug, etc.), você pode inicializar pelo kernel LTS no GRUB e ter um sistema funcional enquanto resolve o problema.
@@ -358,6 +395,8 @@ UUID=wwww-wwww-wwww  none       swap  defaults  0  0
 - Segundo número (0-2): Ordem de verificação no boot (0 = não verificar)
 
 **⚠️ Verificação obrigatória:** Sempre confira o fstab com `cat`. Se estiver errado, o sistema não iniciará corretamente!
+
+**Cuidado ao repetir:** o `>>` *adiciona* ao arquivo. Se rodar o `genfstab` duas vezes, as entradas duplicam — nesse caso, apague o conteúdo (`> /mnt/etc/fstab` uma vez, sem nada) e gere de novo.
 
 ---
 
@@ -437,9 +476,9 @@ ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
 # Garante que o relógio da BIOS esteja correto
 hwclock --systohc
 
-# Habilitar sincronização automática via NTP
-# NTP (Network Time Protocol) mantém o relógio sempre preciso via internet
-timedatectl set-ntp true
+# Habilitar a sincronização automática de horário no próximo boot
+# (timedatectl não funciona dentro do chroot; quem sincroniza é o systemd-timesyncd)
+systemctl enable systemd-timesyncd
 
 # Verificar a data e hora atuais
 date
@@ -456,7 +495,7 @@ date
   
   Este comando sincroniza o hardware com o sistema.
   
-- **timedatectl set-ntp true:** Habilita a sincronização automática com servidores de tempo na internet. Assim seu relógio sempre estará correto, mesmo depois de meses desligado.
+- **systemctl enable systemd-timesyncd:** Habilita a sincronização automática com servidores de tempo na internet a partir do próximo boot. Assim seu relógio sempre estará correto, mesmo depois de meses desligado.
   
 
 **Por que isso importa?**
@@ -474,24 +513,23 @@ Para ver todos disponíveis: `ls /usr/share/zoneinfo/America/`
 
 ### Localização
 
+Idioma do sistema e layout do teclado no console:
+
 ```bash
+# Descomentar a linha pt_BR.UTF-8 UTF-8 (remover o # do início)
 nano /etc/locale.gen
-```
 
-**Descomentar:** `pt_BR.UTF-8 UTF-8`
-
-```bash
+# Gerar os locales selecionados
 locale-gen
-nano /etc/locale.conf
+
+# Definir o idioma padrão do sistema
+echo "LANG=pt_BR.UTF-8" > /etc/locale.conf
+
+# Layout do teclado brasileiro no console (TTY)
+echo "KEYMAP=br-abnt2" > /etc/vconsole.conf
 ```
 
-**Adicionar:** `LANG=pt_BR.UTF-8`
-
-```bash
-nano /etc/vconsole.conf
-```
-
-**Adicionar:** `KEYMAP=br-abnt2`
+Sem o `KEYMAP`, o teclado volta pro layout americano nas telas de login em modo texto — e aí sua senha com `ç` ou acento vira um mistério.
 
 ### Hostname
 
@@ -500,7 +538,7 @@ O hostname é o "nome" do seu computador na rede. É como ele será identificado
 ```bash
 # Definir o hostname do sistema
 # Aqui estamos usando "arch", mas você pode escolher qualquer nome
-echo "arch" >> /etc/hostname
+echo "arch" > /etc/hostname
 ```
 
 **Boas práticas para hostname:**
@@ -570,18 +608,19 @@ Mesmo que você planeje usar apenas seu usuário normal, situações de emergên
 - Mínimo 12 caracteres
 - Misture maiúsculas, minúsculas, números e símbolos
 - Não use palavras do dicionário
-- Exemplo: `$enh4Sup3rS3gur4!2025`
+- Use uma frase-senha longa que só você sabe — e não reutilize a de outro serviço
 
 ### Configurar Sudo
 
 O `sudo` permite que usuários comuns executem comandos específicos com privilégios de root, sem precisar da senha do root.
 
 ```bash
-# Editar o arquivo de configuração do sudo
-nano /etc/sudoers
+# Editar a configuração do sudo SEMPRE com visudo:
+# ele valida a sintaxe antes de salvar e não deixa você travar o sudo
+EDITOR=nano visudo
 ```
 
-**⚠️ IMPORTANTE:** Sempre use `visudo` ou tenha muito cuidado ao editar este arquivo. Um erro pode travar o sistema!
+**⚠️ IMPORTANTE:** Nunca edite `/etc/sudoers` direto com um editor comum. Um erro de sintaxe ali pode te deixar sem sudo — e sem root logado, sem saída fácil.
 
 **Procure e descomente a linha:**
 
@@ -617,6 +656,8 @@ passwd karllos
 - Tudo em minúsculas
 - Sem espaços (use hífen ou underscore se necessário)
 - Evite acentos
+
+> Grupos como `audio`, `video` e `storage` não são mais necessários: o systemd-logind concede acesso aos dispositivos da sua sessão automaticamente. `wheel` basta.
 
 **Por que grupo wheel?**
 
@@ -750,6 +791,10 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 **⚠️ Erro comum:** Se disser "grub-probe: error", verifique se `/boot/efi` está montado corretamente!
 
+**Dual-boot:** o `os-prober` só enxerga o outro sistema se a partição dele estiver montada. Dentro do chroot, monte a partição do Windows num diretório temporário (ex.: `mkdir /mnt2 && mount /dev/nvme0n1p3 /mnt2`) e só então rode o `grub-mkconfig` de novo.
+
+**Hibernação:** se você criou swap do tamanho da RAM pra hibernar, adicione o hook `resume` no `/etc/mkinitcpio.conf` (depois de `filesystems`) e rode `mkinitcpio -P`. Sem isso, o sistema não retoma da hibernação.
+
 ### Habilitar Serviços de Rede
 
 Serviços que precisam iniciar automaticamente devem ser "habilitados" usando systemd. Vamos configurar a rede para funcionar no próximo boot.
@@ -877,14 +922,12 @@ Bem-vindo ao seu novo sistema Arch Linux! Agora vamos configurar o ambiente para
 Você deve ver a tela de login. Digite seu nome de usuário e senha.
 
 ```bash
-# Configurar sincronização automática de horário
-# Garante que o relógio esteja sempre correto
-timedatectl set-ntp true
+# Conferir se o relógio sincronizou
+timedatectl
+# Esperado: "System clock synchronized: yes" e "NTP service: active"
 ```
 
-**Por que fazer isso de novo?**
-
-No chroot, configuramos o timezone. Mas o NTP (sincronização via internet) precisa ser ativado no sistema real, não no chroot.
+Se não sincronizou, ative com `sudo timedatectl set-ntp true`. Relógio errado quebra login em sites, certificados e até a verificação de pacotes.
 
 ### Conectar ao WiFi via Terminal
 
@@ -978,18 +1021,25 @@ sudo pacman -S xf86-video-amdgpu mesa lib32-mesa vulkan-radeon lib32-vulkan-rade
 **Para usuários Intel:**
 
 ```bash
-sudo pacman -S xf86-video-intel mesa lib32-mesa vulkan-intel lib32-vulkan-intel
+sudo pacman -S mesa lib32-mesa vulkan-intel lib32-vulkan-intel
 ```
+
+Não instale o `xf86-video-intel`: ele é antigo e problemático; o driver `modesetting`, que já vem no sistema, é o recomendado pra Intel.
 
 **Para usuários NVIDIA:**
 
-```bash
-# Drivers proprietários (recomendado)
-sudo pacman -S nvidia nvidia-utils lib32-nvidia-utils
+Desde dezembro de 2025 o Arch usa os **módulos de kernel abertos** da NVIDIA como padrão, e o pacote antigo `nvidia` não existe mais:
 
-# OU drivers open-source (experimental, menos performance)
-sudo pacman -S xf86-video-nouveau mesa lib32-mesa
+```bash
+# RTX 20xx/30xx/40xx/50xx e GTX 16xx (Turing ou mais novas)
+sudo pacman -S nvidia-open nvidia-utils lib32-nvidia-utils
+
+# Se você instalou também o kernel linux-lts (como neste guia),
+# prefira a versão DKMS, que compila o módulo pros dois kernels:
+sudo pacman -S nvidia-open-dkms nvidia-utils lib32-nvidia-utils
 ```
+
+**GTX 10xx ou mais antiga (Pascal/Maxwell)?** O driver novo não suporta mais sua placa. As opções são o driver legado `nvidia-580xx-dkms` do AUR ou o `nouveau` open-source (`mesa` + `vulkan-nouveau`), com performance bem menor.
 
 **Por que lib32 é importante?**
 
@@ -1010,7 +1060,7 @@ vulkaninfo | grep "deviceName"
 glxgears
 ```
 
-**Nota importante:** Estes são drivers open-source. Para placas AMD, a performance é geralmente excelente (às vezes melhor que no Windows!). Para NVIDIA, os drivers proprietários são recomendados para melhor performance.
+**Nota importante:** Para AMD e Intel os drivers open-source são o caminho oficial e a performance é excelente. Na NVIDIA, o módulo de kernel aberto é o padrão atual, mas o userspace continua proprietário — é a combinação recomendada.
 
 ### Utilitários Essenciais
 
@@ -1077,13 +1127,19 @@ alias search='pacman -Ss'
 
 ### Instalar YAY (AUR Helper)
 
+O AUR (Arch User Repository) é o repositório da comunidade, com praticamente qualquer programa que não está nos repositórios oficiais. O `yay` facilita instalar de lá:
+
 ```bash
+# Precisa do git e do base-devel (já instalados neste guia)
+# Rode como seu usuário normal, NUNCA como root/sudo
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
 cd ..
 rm -rf yay
 ```
+
+Depois é só `yay -S nome-do-pacote`. Lembre: pacote do AUR é script de terceiros rodando na sua máquina — dê uma olhada no PKGBUILD antes de instalar algo desconhecido, principalmente se tiver poucos votos.
 
 ### Bluetooth
 
@@ -1155,10 +1211,11 @@ pair MAC:DO:DEVICE
 
 **Problema:** Áudio Bluetooth com qualidade ruim
 
-Instale codecs de áudio adicionais:
+Garanta que o PipeWire está instalado (ele é quem cuida do áudio Bluetooth) e reinicie o serviço:
 
 ```bash
-sudo pacman -S pipewire-pulse libldac
+sudo pacman -S pipewire pipewire-pulse wireplumber
+systemctl --user restart pipewire pipewire-pulse wireplumber
 ```
 
 **Dispositivos comuns:**
@@ -1202,28 +1259,11 @@ Garante que:
 
 **Frequência recomendada:** Atualize semanalmente. Arch é rolling release - atualizações constantes são normais e esperadas.
 
-### Instalar Xorg
+### Wayland, sem Xorg
 
-Xorg (ou X11) é o sistema de janelas que permite interfaces gráficas funcionarem no Linux.
+Guias antigos mandam instalar o Xorg antes do GNOME. **Não precisa mais:** desde o GNOME 50 (2026) a sessão Xorg foi removida e o GNOME roda só em **Wayland**, o protocolo gráfico moderno que substituiu o X11 — mais seguro e com suporte melhor a telas de alta resolução, escala fracionária e HDR.
 
-```bash
-# Instalar servidor X e utilitários
-sudo pacman -S xorg xorg-xinit
-```
-
-**O que é Xorg?**
-
-Xorg é o servidor de display que:
-
-- Gerencia sua tela, teclado e mouse
-- Renderiza janelas e gráficos
-- Coordena entre hardware e aplicações gráficas
-
-**xorg-xinit:** Contém `startx`, comando para iniciar interface gráfica manualmente (útil para debugging).
-
-**Alternativa moderna:** Wayland
-
-Wayland é o sucessor do Xorg, mais moderno e seguro. GNOME já suporta bem Wayland e usará por padrão. Mas instalamos Xorg como fallback para compatibilidade com programas antigos.
+Programas antigos feitos só pra X11 continuam funcionando através do **XWayland**, que vem como dependência automática. Ou seja: pule o Xorg e vá direto pro GNOME.
 
 ### Instalar GNOME
 
@@ -1295,38 +1335,109 @@ sudo pacman -S gstreamer gst-libav gst-plugins-base gst-plugins-good \
 ### Fontes
 
 ```bash
-sudo pacman -S ttf-roboto ttf-droid ttf-opensans \
+sudo pacman -S noto-fonts noto-fonts-emoji ttf-liberation \
                ttf-jetbrains-mono ttf-jetbrains-mono-nerd
 ```
 
-### Habilitar GDM e Audio
+`noto-fonts` cobre praticamente todos os alfabetos (sem ela, sites e apps mostram quadradinhos no lugar de caracteres), `noto-fonts-emoji` traz os emojis coloridos e `ttf-liberation` substitui as fontes da Microsoft (Arial, Times) em documentos.
+
+### Áudio (PipeWire)
+
+O áudio moderno no Arch é o **PipeWire**. Ele não vem na instalação base — sem instalar, o sistema fica mudo:
+
+```bash
+sudo pacman -S pipewire pipewire-pulse pipewire-alsa wireplumber
+systemctl --user enable pipewire pipewire-pulse wireplumber
+```
+
+- **pipewire:** o servidor de áudio/vídeo em si
+- **pipewire-pulse:** compatibilidade com programas feitos pra PulseAudio
+- **pipewire-alsa:** compatibilidade com programas ALSA
+- **wireplumber:** o gerenciador de sessão que decide pra onde o som vai
+
+### Habilitar GDM
 
 ```bash
 sudo systemctl enable gdm
-systemctl --user enable pipewire pipewire-pulse
 reboot
 ```
+
+No próximo boot você cai na tela de login gráfica do GNOME. 🎉
 
 ---
 
 ## 🎨 Ambiente Gráfico - Hyprland
 
-*Seção em desenvolvimento...*
+Prefere um compositor tiling em vez de um desktop completo? O Hyprland é a opção da moda: janelas que se organizam sozinhas, animações suaves e tudo configurável por arquivo de texto. Ele é só o compositor — barra, lançador e papel de parede você monta:
+
+```bash
+sudo pacman -S hyprland xdg-desktop-portal-hyprland qt5-wayland qt6-wayland \
+               kitty waybar wofi hyprpaper polkit-kde-agent \
+               pipewire pipewire-pulse wireplumber
+```
+
+- **hyprland:** o compositor Wayland tiling
+- **xdg-desktop-portal-hyprland:** compartilhamento de tela e seletores de arquivo
+- **kitty:** terminal (o padrão da config inicial do Hyprland)
+- **waybar:** barra de status
+- **wofi:** lançador de aplicativos
+- **hyprpaper:** papel de parede
+- **polkit-kde-agent:** janela gráfica pra pedir senha de administrador
+
+Pra entrar, o caminho simples é um display manager como o SDDM:
+
+```bash
+sudo pacman -S sddm
+sudo systemctl enable sddm
+reboot
+```
+
+Na tela de login, escolha a sessão **Hyprland**. A configuração fica em `~/.config/hypr/hyprland.conf` — a [wiki do Hyprland](https://wiki.hypr.land/) é a referência. Atalho pra sobreviver no primeiro dia: `Super + Q` abre o terminal e `Super + M` sai da sessão (na config padrão).
+
+## 🖥️ Ambiente Gráfico - KDE Plasma
+
+Minha escolha pessoal: o **KDE Plasma** é completo, leve e absurdamente customizável — e, como o GNOME, hoje roda só em Wayland.
+
+```bash
+sudo pacman -S plasma-desktop sddm konsole dolphin ark \
+               pipewire pipewire-pulse wireplumber
+sudo systemctl enable sddm
+reboot
+```
+
+Isso é o Plasma enxuto (desktop, terminal, arquivos e compactador). Quer o conjunto completo de aplicativos KDE? `sudo pacman -S plasma kde-applications` — só prepare espaço em disco.
 
 ---
+
+## 🧰 Manutenção que evita dor de cabeça
+
+Arch é rolling release: ele não quebra sozinho, mas cobra manutenção mínima.
+
+- **Atualize com frequência** (semanal está ótimo): `sudo pacman -Syu`. Ficar meses sem atualizar e depois atualizar tudo de uma vez é onde os problemas aparecem.
+- **Leia as notícias** em [archlinux.org/news](https://archlinux.org/news/) antes de atualizações grandes — de vez em quando uma pede intervenção manual, e é lá que avisam.
+- **Limpe o cache de pacotes** de vez em quando: `sudo paccache -r` (pacote `pacman-contrib`) mantém só as 3 versões mais recentes de cada pacote.
+- **Snapshots:** se um dia migrar a raiz pra Btrfs, ferramentas como Snapper ou Timeshift permitem voltar o sistema inteiro pra antes de uma atualização ruim. Vale o estudo.
+- **Firmware:** instale o `fwupd` e rode `fwupdmgr update` de tempos em tempos pra atualizar BIOS/UEFI e periféricos pelo próprio Linux.
+
+## 🆘 Se algo quebrar: resgate pela ISO
+
+O truque que salva qualquer instalação manual: dê boot pelo pendrive de novo, monte as partições nos mesmos lugares (`mount /dev/vda2 /mnt`, home, EFI) e entre com `arch-chroot /mnt`. Você volta a estar "dentro" do sistema instalado e pode corrigir fstab, reinstalar o GRUB, resetar senha, o que for. Quase nada no Arch é irreversível com esse caminho.
 
 ## 📝 Notas Importantes
 
 - **Backup:** Sempre faça backup dos seus dados antes de instalar
 - **Partições:** Ajuste os tamanhos conforme suas necessidades
 - **Drivers:** Substitua `amd-ucode` por `intel-ucode` se usar Intel
-- **Desktop:** Escolha entre GNOME, Hyprland ou outro ambiente de sua preferência
+- **Desktop:** Escolha entre GNOME, KDE Plasma, Hyprland ou outro ambiente de sua preferência
+- **NVIDIA:** GTX 16xx/RTX usam `nvidia-open`; GTX 10xx ou anterior precisa do legado `nvidia-580xx-dkms` (AUR) ou nouveau
 
 ## 🔗 Recursos Úteis
 
 - [Arch Wiki](https://wiki.archlinux.org/)
 - [Arch Linux Brasil](https://archlinux-br.org/)
 - [r/archlinux](https://www.reddit.com/r/archlinux/)
+- [Guia oficial de instalação](https://wiki.archlinux.org/title/Installation_guide) — a referência que este post segue
+- [Notícias do Arch](https://archlinux.org/news/) — leia antes de atualizações grandes
 
 ---
 
