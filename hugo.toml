@@ -32,7 +32,7 @@ enableEmoji = true
 
   [params.homeInfoParams]
     Title = "Olá, eu sou o Karllos"
-    Content = "Estudante de Ciência da Computação na UFC, apaixonado por Linux e KDE. Aqui escrevo sobre o **kaurora**, meu sistema pessoal, e outras coisas nerds."
+    Content = "Estudante de Sistemas de Informação na UFC, apaixonado por Linux e KDE. Aqui escrevo sobre o kaurora, meu sistema pessoal, e outras coisas nerds."
 
 [menu]
   [[menu.main]]
