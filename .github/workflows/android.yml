@@ -43,10 +43,16 @@ jobs:
         run: npx cap add android
 
       # Ícones a partir de resources/icon.png (1024x1024).
+      # @capacitor/assets v4 lê de assets/ (icon-only.png/logo.png),
+      # não de resources/ — sem isso o APK sai com o ícone padrão.
       - name: Gerar ícones do app
         run: |
           npm install --no-save --package-lock=false @capacitor/assets@4
+          mkdir -p assets
+          cp resources/icon.png assets/icon-only.png
+          cp resources/icon.png assets/logo.png
           npx capacitor-assets generate --android
+          ls android/app/src/main/res/mipmap-xxxhdpi/
 
       - name: Sincronizar assets e plugins
         run: npx cap sync android
