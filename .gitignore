@@ -1,0 +1,4 @@
+# Saída do Hugo (gerada no deploy, não versionar)
+public/
+resources/_gen/
+.hugo_build.lock
