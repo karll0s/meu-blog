@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.karll0s.simplesnerd",
+  "appName": "Simples Nerd",
+  "webDir": "www",
+  "backgroundColor": "#060A14",
+  "server": {
+    "url": "https://karll0s.github.io/meu-blog/",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#060A14"
+  }
+}
