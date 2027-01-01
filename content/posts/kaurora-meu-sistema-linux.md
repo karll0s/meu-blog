@@ -8,6 +8,9 @@ author: "Karllos"
 showToc: true
 TocOpen: true
 summary: "Como criei o kaurora, minha imagem pessoal do Aurora (Universal Blue) com KDE, variantes empilháveis e identidade própria."
+cover:
+  image: "/meu-blog/img/kaurora.png"
+  alt: "kaurora"
 ---
 
 Sempre gostei de deixar o sistema do meu jeito, mas também queria parar de
