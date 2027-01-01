@@ -10,6 +10,9 @@ author: "Karllos"
 showToc: true
 TocOpen: true
 summary: "Guia detalhado e atualizado (jan/2027) de instalação manual do Arch Linux em UEFI: particionamento, base, bootloader, drivers atuais e ambiente gráfico — GNOME, KDE ou Hyprland."
+cover:
+  image: "/meu-blog/img/arch.png"
+  alt: "Arch Linux — instalação do zero, passo a passo"
 ---
 
 # 🐧 Guia Completo de Instalação do Arch Linux
