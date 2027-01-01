@@ -1,0 +1,4 @@
+:root { --theme: #060A14; --entry: #0A1226; --primary: #fff; --secondary: #9fb3c8; --tertiary: #13203c; --content: #e6edf3; --code-bg: #0A1226; --border: #1c2b4a; }
+.dark { --theme: #060A14; --entry: #0A1226; }
+a { color: #2DD4BF; }
+.post-title, .entry-header h2 { color: #fff; }

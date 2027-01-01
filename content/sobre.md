@@ -2,15 +2,14 @@
 title: "Sobre"
 ---
 
-👋 Olá! Seja bem-vindo ao **Simples Nerd** 🤓
+Olá! Sou o **Karllos Gabriel**, estudante de Ciência da Computação na UFC
+(Crateús/CE) e entusiasta de Linux e software livre.
 
-Este é um blog simples, feito por curiosidade e vontade de aprender, onde compartilho coisas sobre:
+Aqui escrevo de forma simples e direta sobre Linux, KDE, sistemas
+atômicos/imutáveis e o que mais despertar minha curiosidade nerd.
 
-- 🐧 **Linux**
-- 💻 **Tecnologia**
-- 🔧 **Testes, tutoriais e experiências**
-- 🎯 E outros assuntos que despertam meu lado nerd
+Meu projeto atual é o **[kaurora](https://github.com/karll0s/kaurora)**:
+meu sistema pessoal baseado no Aurora (Universal Blue), com variantes
+empilháveis e identidade própria.
 
-Nada muito formal — a ideia aqui é aprender, testar e dividir conhecimento de forma tranquila e acessível.
-
-Se você curte tecnologia e gosta de fuçar nas coisas, esse espaço também é seu 🚀
+Sinta-se em casa ☕

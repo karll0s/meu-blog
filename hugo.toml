@@ -2,54 +2,51 @@ baseURL = "https://karll0s.github.io/meu-blog/"
 languageCode = "pt-br"
 title = "Simples Nerd"
 theme = "PaperMod"
-
 enableEmoji = true
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
-  description = "💻🐧 Um cantinho simples onde compartilho coisas sobre Linux, tecnologia e tudo mais que desperta minha curiosidade nerd."
-
-  defaultTheme = "auto"
-  disableThemeToggle = false
-
+  description = "Linux, KDE e sistemas atômicos — o blog do Karllos, criador do kaurora."
+  defaultTheme = "dark"
   ShowReadingTime = true
   ShowShareButtons = true
   ShowCodeCopyButtons = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowToc = true
+  ShowRssButtonInSectionTermList = true
 
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/karll0s"
-
   [[params.socialIcons]]
     name = "rss"
-    url = "/index.xml"
-
-
-  env = "production"
+    url = "/meu-blog/index.xml"
 
   [params.homeInfoParams]
-    Title = "👋 Olá, eu sou o Simples Nerd"
-    Content = """
-💡 Bem-vindo ao **Simples Nerd**!
-
-Aqui eu escrevo de forma simples e direta sobre:
-- 🐧 **Linux**
-- 🧠 **Tecnologia**
-- 🛠️ **Experimentos, dicas e curiosidades**
-- 🎮 E outras coisas nerds que me interessam
-
-Sinta-se em casa ☕
-"""
+    Title = "Olá, eu sou o Karllos"
+    Content = "Estudante de Ciência da Computação na UFC, apaixonado por Linux e KDE. Aqui escrevo sobre o **kaurora**, meu sistema pessoal, e outras coisas nerds."
 
 [menu]
   [[menu.main]]
     name = "Posts"
     url = "/posts/"
     weight = 1
-
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 2
+  [[menu.main]]
+    name = "Arquivo"
+    url = "/arquivo/"
+    weight = 3
+  [[menu.main]]
+    name = "Buscar"
+    url = "/buscar/"
+    weight = 4
   [[menu.main]]
     name = "Sobre"
     url = "/sobre/"
-    weight = 2
+    weight = 5
