@@ -1,5 +1,5 @@
 baseURL = "https://karll0s.github.io/meu-blog/"
-languageCode = "pt-br"
+defaultContentLanguage = "pt-br"
 title = "Simples Nerd"
 theme = "PaperMod"
 enableEmoji = true
@@ -7,7 +7,12 @@ enableEmoji = true
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
+[languages.pt-br]
+  locale = "pt-BR"
+  label = "Português (Brasil)"
+
 [params]
+  author = "Karllos"
   description = "Linux, KDE e sistemas atômicos — o blog do Karllos, criador do kaurora."
   defaultTheme = "dark"
   ShowReadingTime = true
@@ -50,6 +55,3 @@ enableEmoji = true
     name = "Sobre"
     url = "/sobre/"
     weight = 5
-
-[params.author]
-  name = "Karllos"
