@@ -38,6 +38,14 @@ e o código é aberto no
 Cada usuário tem sua conta e seus dados ficam isolados: as regras do banco
 garantem que ninguém acessa o documento de outra pessoa.
 
+## Como ele é
+
+{{< figure src="/meu-blog/img/planner-inicio.png" width="280" caption="Início: o dia primeiro" >}}
+
+{{< figure src="/meu-blog/img/planner-horarios.png" width="280" caption="Horários por dia, sem arrastar pro lado" >}}
+
+{{< figure src="/meu-blog/img/planner-tarefas.png" width="280" caption="Tarefas com atrasadas em destaque" >}}
+
 ## A stack
 
 O planner é um app web feito com **React 19 + Vite**, com
