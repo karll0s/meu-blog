@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "karllos.log — blog do Karllos sobre Linux, KDE e sistemas atômicos (Hugo + PaperMod), com PWA e APK Android via Capacitor.",
-  "homepage": "https://karll0s.github.io/meu-blog/",
+  "homepage": "https://karll0s.github.io/karllos.log/",
   "scripts": {
     "android:sync": "cap sync android"
   },

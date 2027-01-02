@@ -10,11 +10,11 @@ showToc: true
 TocOpen: true
 summary: "O karllos.log virou app de dois jeitos: PWA instalável pelo navegador e APK Android. Conto como fiz e qual faz mais sentido pra um blog."
 cover:
-  image: "/meu-blog/img/blog-app.png"
+  image: "/karllos.log/img/blog-app.png"
   alt: "karllos.log como app: PWA e APK Android"
 ---
 
-Depois que o [Planner Universitário](/meu-blog/posts/planner-universitario/)
+Depois que o [Planner Universitário](/karllos.log/posts/planner-universitario/)
 ganhou um APK, veio a pergunta óbvia: **dá pro blog ser um app também?**
 
 Dá. E fiz logo dos dois jeitos possíveis: **PWA instalável** e **APK Android**.
@@ -43,7 +43,7 @@ de verdade, com ícone próprio, que por dentro carrega o site ao vivo numa
 WebView em tela cheia. O build roda no GitHub Actions e o arquivo fica num
 link fixo:
 
-📱 [Baixar o simples-nerd.apk](https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk)
+📱 [Baixar o simples-nerd.apk](https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk)
 (4,53 MB)
 
 Como ele carrega o site ao vivo em vez de embutir os posts, também está
@@ -74,5 +74,5 @@ manter — o APK recompila sozinho no CI —, deixei os dois no ar.
 - Capacitor com `server.url` apontando pro blog publicado, compilado no
   GitHub Actions e publicado numa release fixa do repositório.
 
-O código todo está no [repositório do blog](https://github.com/karll0s/meu-blog).
+O código todo está no [repositório do blog](https://github.com/karll0s/karllos.log).
 Se instalar aí, me conta o que achou. ☕

@@ -4,13 +4,13 @@ Blog pessoal do Karllos sobre Linux, KDE e sistemas atômicos — simples e
 direto, do jeito que ele gosta de escrever. (Antes se chamava Simples Nerd;
 o repo e o endereço continuam os mesmos.)
 
-🌐 **No ar:** https://karll0s.github.io/meu-blog/
+🌐 **No ar:** https://karll0s.github.io/karllos.log/
 
 ## Posts atuais
 
-- [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/meu-blog/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que ele constrói sobre o Aurora (Universal Blue).
-- [Planner Universitário: o app que fiz pra organizar minha faculdade](https://karll0s.github.io/meu-blog/posts/planner-universitario/) — o app web e Android (APK) de matérias, horários, tarefas e notas.
-- [Guia Completo de Instalação do Arch Linux](https://karll0s.github.io/meu-blog/posts/guia-instalacao-arch-linux/) — instalação manual do Arch, atualizada para 2027.
+- [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que ele constrói sobre o Aurora (Universal Blue).
+- [Planner Universitário: o app que fiz pra organizar minha faculdade](https://karll0s.github.io/karllos.log/posts/planner-universitario/) — o app web e Android (APK) de matérias, horários, tarefas e notas.
+- [Guia Completo de Instalação do Arch Linux](https://karll0s.github.io/karllos.log/posts/guia-instalacao-arch-linux/) — instalação manual do Arch, atualizada para 2027.
 
 ## Como o blog é
 
@@ -32,7 +32,7 @@ cheia e leitura offline dos posts já visitados.
 
 Também há um **APK Android** (Capacitor, carrega o site ao vivo, sempre
 atualizado, com aviso dentro do app quando sai versão nova):
-[baixar o APK](https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk).
+[baixar o APK](https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk).
 Ele é assinado com a chave de debug do CI, então ao atualizar pode ser
 preciso desinstalar a versão anterior antes.
 
@@ -53,12 +53,12 @@ Pré-requisito: [Hugo](https://gohugo.io/installation/) (a versão do deploy é
 a 0.174.0; versões muito diferentes podem quebrar o tema).
 
 ```bash
-git clone https://github.com/karll0s/meu-blog.git
-cd meu-blog
+git clone https://github.com/karll0s/karllos.log.git
+cd karllos.log
 hugo server -D
 ```
 
-Depois abra http://localhost:1313/meu-blog/.
+Depois abra http://localhost:1313/karllos.log/.
 
 ## Novo post
 

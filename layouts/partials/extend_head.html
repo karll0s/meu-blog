@@ -1,11 +1,11 @@
-{{- /* PWA: manifest, tema e service worker (caminhos sob /meu-blog/) */ -}}
-<link rel="manifest" href="/meu-blog/manifest.webmanifest">
+{{- /* PWA: manifest, tema e service worker (caminhos sob /karllos.log/) */ -}}
+<link rel="manifest" href="/karllos.log/manifest.webmanifest">
 <meta name="theme-color" content="#060A14">
-<link rel="apple-touch-icon" href="/meu-blog/img/icon-192.png">
+<link rel="apple-touch-icon" href="/karllos.log/img/icon-192.png">
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/meu-blog/sw.js", { scope: "/meu-blog/" }).catch(function () {});
+      navigator.serviceWorker.register("/karllos.log/sw.js", { scope: "/karllos.log/" }).catch(function () {});
     });
   }
 </script>

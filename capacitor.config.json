@@ -4,7 +4,7 @@
   "webDir": "www",
   "backgroundColor": "#060A14",
   "server": {
-    "url": "https://karll0s.github.io/meu-blog/",
+    "url": "https://karll0s.github.io/karllos.log/",
     "cleartext": false,
     "androidScheme": "https"
   },

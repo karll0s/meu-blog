@@ -10,7 +10,7 @@ showToc: true
 TocOpen: true
 summary: "Um app web e Android pra organizar a vida na faculdade: matérias, horários, tarefas e notas num lugar só, pensado primeiro pro celular."
 cover:
-  image: "/meu-blog/img/planner.png"
+  image: "/karllos.log/img/planner.png"
   alt: "Planner Universitário"
 ---
 
@@ -41,11 +41,11 @@ garantem que ninguém acessa o documento de outra pessoa.
 
 ## Como ele é
 
-{{< figure src="/meu-blog/img/planner-inicio.png" width="280" caption="Início: o dia primeiro" >}}
+{{< figure src="/karllos.log/img/planner-inicio.png" width="280" caption="Início: o dia primeiro" >}}
 
-{{< figure src="/meu-blog/img/planner-horarios.png" width="280" caption="Horários por dia, sem arrastar pro lado" >}}
+{{< figure src="/karllos.log/img/planner-horarios.png" width="280" caption="Horários por dia, sem arrastar pro lado" >}}
 
-{{< figure src="/meu-blog/img/planner-tarefas.png" width="280" caption="Tarefas com atrasadas em destaque" >}}
+{{< figure src="/karllos.log/img/planner-tarefas.png" width="280" caption="Tarefas com atrasadas em destaque" >}}
 
 ## A stack
 

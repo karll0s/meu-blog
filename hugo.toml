@@ -1,4 +1,4 @@
-baseURL = "https://karll0s.github.io/meu-blog/"
+baseURL = "https://karll0s.github.io/karllos.log/"
 defaultContentLanguage = "pt-br"
 title = "karllos.log"
 theme = "PaperMod"
@@ -28,7 +28,7 @@ enableEmoji = true
     url = "https://github.com/karll0s"
   [[params.socialIcons]]
     name = "rss"
-    url = "/meu-blog/index.xml"
+    url = "/karllos.log/index.xml"
 
   [params.homeInfoParams]
     Title = "Olá, eu sou o Karllos"

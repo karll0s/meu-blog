@@ -3,7 +3,7 @@
 // com fallback para o cache — leitura offline do que já foi visitado.
 // Assets estáticos e imagens: cache-first.
 const CACHE = "simples-nerd-v1";
-const CORE = ["/meu-blog/", "/meu-blog/manifest.webmanifest"];
+const CORE = ["/karllos.log/", "/karllos.log/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/meu-blog/")))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/karllos.log/")))
     );
     return;
   }
