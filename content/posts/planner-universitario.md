@@ -19,10 +19,10 @@ num lugar, e a cabeça tentando juntar tudo. Eu cansei de depender de planilha
 e bloco de notas, então fiz meu próprio app: o **Planner Universitário**.
 
 Ele está no ar em
-[karll0s.github.io/planner-faculdade](https://karll0s.github.io/planner-faculdade/),
-tem [APK pra Android](https://github.com/karll0s/planner-faculdade/releases/download/android/planner-universitario.apk)
+[karll0s.github.io/planner-universitario](https://karll0s.github.io/planner-universitario/),
+tem [APK pra Android](https://github.com/karll0s/planner-universitario/releases/download/android/planner-universitario.apk)
 e o código é aberto no
-[GitHub](https://github.com/karll0s/planner-faculdade).
+[GitHub](https://github.com/karll0s/planner-universitario).
 
 ## O que ele faz
 
@@ -61,7 +61,7 @@ faculdade.
 E agora ele também é um **app Android de verdade**: empacotei o mesmo código
 com [Capacitor](https://capacitorjs.com/) e o APK é compilado
 automaticamente pelo GitHub Actions a cada atualização, publicado na
-[release do repositório](https://github.com/karll0s/planner-faculdade/releases/tag/android).
+[release do repositório](https://github.com/karll0s/planner-universitario/releases/tag/android).
 É o mesmo app, com a mesma conta e os mesmos dados sincronizando entre o
 site e o celular. Por enquanto o APK é assinado com a chave de debug do CI
 (atualizar pode pedir desinstalar antes, sem perder os dados); assinatura de
@@ -96,6 +96,6 @@ quebra é um projeto real pra praticar React, Firebase e deploy contínuo —
 bem melhor que tutorial.
 
 Se você também estuda e quer testar, é só
-[criar uma conta](https://karll0s.github.io/planner-faculdade/) no site ou
-[baixar o APK](https://github.com/karll0s/planner-faculdade/releases/download/android/planner-universitario.apk)
+[criar uma conta](https://karll0s.github.io/planner-universitario/) no site ou
+[baixar o APK](https://github.com/karll0s/planner-universitario/releases/download/android/planner-universitario.apk)
 pro Android. E se tiver ideia de melhoria, o repositório está aberto.
