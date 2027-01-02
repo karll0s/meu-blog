@@ -1,8 +1,7 @@
 # karllos.log
 
 Blog pessoal do Karllos sobre Linux, KDE e sistemas atômicos — simples e
-direto, do jeito que ele gosta de escrever. (Antes se chamava Simples Nerd;
-o repo e o endereço continuam os mesmos.)
+direto, do jeito que ele gosta de escrever. (Antes se chamava Simples Nerd.)
 
 🌐 **No ar:** https://karll0s.github.io/karllos.log/
 
@@ -10,6 +9,7 @@ o repo e o endereço continuam os mesmos.)
 
 - [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que ele constrói sobre o Aurora (Universal Blue).
 - [Planner Universitário: o app que fiz pra organizar minha faculdade](https://karll0s.github.io/karllos.log/posts/planner-universitario/) — o app web e Android (APK) de matérias, horários, tarefas e notas.
+- [Meu blog virou app: PWA instalável e APK Android](https://karll0s.github.io/karllos.log/posts/blog-virou-app/) — o blog como app de dois jeitos, e qual vale mais a pena.
 - [Guia Completo de Instalação do Arch Linux](https://karll0s.github.io/karllos.log/posts/guia-instalacao-arch-linux/) — instalação manual do Arch, atualizada para 2027.
 
 ## Como o blog é

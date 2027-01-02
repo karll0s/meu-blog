@@ -1,4 +1,4 @@
-// Service worker do Simples Nerd (PWA).
+// Service worker do karllos.log (PWA).
 // Páginas HTML: network-first (conteúdo sempre atual quando há rede),
 // com fallback para o cache — leitura offline do que já foi visitado.
 // Assets estáticos e imagens: cache-first.
