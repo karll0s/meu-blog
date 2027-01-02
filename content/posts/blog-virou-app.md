@@ -2,16 +2,16 @@
 title: "Meu blog virou app: PWA instalável e APK Android"
 date: 2027-01-01
 draft: false
-description: "O Simples Nerd agora é um PWA instalável e também tem APK Android. Como fiz os dois, a diferença entre eles e qual vale mais a pena pra um blog."
+description: "O karllos.log agora é um PWA instalável e também tem APK Android. Como fiz os dois, a diferença entre eles e qual vale mais a pena pra um blog."
 tags: ["pwa", "android", "capacitor", "hugo", "web", "projetos"]
 categories: ["Projetos"]
 author: "Karllos"
 showToc: true
 TocOpen: true
-summary: "O Simples Nerd virou app de dois jeitos: PWA instalável pelo navegador e APK Android. Conto como fiz e qual faz mais sentido pra um blog."
+summary: "O karllos.log virou app de dois jeitos: PWA instalável pelo navegador e APK Android. Conto como fiz e qual faz mais sentido pra um blog."
 cover:
   image: "/meu-blog/img/blog-app.png"
-  alt: "Simples Nerd como app: PWA e APK Android"
+  alt: "karllos.log como app: PWA e APK Android"
 ---
 
 Depois que o [Planner Universitário](/meu-blog/posts/planner-universitario/)
