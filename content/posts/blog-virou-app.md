@@ -43,7 +43,7 @@ de verdade, com ícone próprio, que por dentro carrega o site ao vivo numa
 WebView em tela cheia. O build roda no GitHub Actions e o arquivo fica num
 link fixo:
 
-📱 [Baixar o simples-nerd.apk](https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk)
+📱 [Baixar o APK do karllos.log](https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk)
 (4,53 MB)
 
 Como ele carrega o site ao vivo em vez de embutir os posts, também está

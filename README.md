@@ -7,7 +7,7 @@ direto, do jeito que gosto de escrever.
 
 ## Posts atuais
 
-- [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que ele constrói sobre o Aurora (Universal Blue).
+- [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que eu construo sobre o Aurora (Universal Blue).
 - [Planner Universitário: o app que fiz pra organizar minha faculdade](https://karll0s.github.io/karllos.log/posts/planner-universitario/) — o app web e Android (APK) de matérias, horários, tarefas e notas.
 - [Meu blog virou app: PWA instalável e APK Android](https://karll0s.github.io/karllos.log/posts/blog-virou-app/) — o blog como app de dois jeitos, e qual vale mais a pena.
 - [Guia Completo de Instalação do Arch Linux](https://karll0s.github.io/karllos.log/posts/guia-instalacao-arch-linux/) — instalação manual do Arch, atualizada para 2027.
@@ -42,6 +42,8 @@ preciso desinstalar a versão anterior antes.
 content/posts/    os posts (Markdown)
 content/sobre.md  página Sobre
 static/img/       capas e imagens dos posts
+static/           manifest e service worker do PWA, favicons
+layouts/          ajustes próprios sobre o tema (head, rodapé)
 themes/PaperMod/  tema (vendorizado, com ajustes)
 hugo.toml         configuração do site (pt-BR)
 .github/workflows/  deploy automático (e build do APK)
