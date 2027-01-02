@@ -1,7 +1,7 @@
 # karllos.log
 
-Blog pessoal do Karllos sobre Linux, KDE e sistemas atômicos — simples e
-direto, do jeito que ele gosta de escrever. (Antes se chamava Simples Nerd.)
+Meu blog pessoal sobre Linux, KDE e sistemas atômicos e qualquer outra coisa que me interesse — simples e
+direto, do jeito que gosto de escrever.
 
 🌐 **No ar:** https://karll0s.github.io/karllos.log/
 
