@@ -5,3 +5,35 @@
   <a href="https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk">APK do blog</a>
   <a href="/meu-blog/index.xml">RSS</a>
 </nav>
+<script>
+// Aviso de atualização do APK: só dentro do app Android (Capacitor).
+// Compara o updated_at do asset na release "android" com o último visto;
+// se houver APK mais novo, mostra um banner com link de download.
+(function () {
+  var cap = window.Capacitor;
+  if (!cap || !(cap.isNativePlatform ? cap.isNativePlatform() : cap.platform !== 'web')) return;
+  var KEY = 'karlloslog-apk-seen';
+  fetch('https://api.github.com/repos/karll0s/meu-blog/releases/tags/android')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var apk = rel.assets.filter(function (a) { return a.name === 'simples-nerd.apk'; })[0];
+      if (!apk) return;
+      var seen = localStorage.getItem(KEY);
+      if (!seen) { localStorage.setItem(KEY, apk.updated_at); return; }
+      if (apk.updated_at <= seen) return;
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0A1226;border:1px solid rgba(45,212,191,.6);border-radius:16px;padding:14px 16px;color:#e6edf3;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+      bar.innerHTML = '<b>Nova versão do app disponível</b><br>' +
+        '<a href="' + apk.browser_download_url + '" style="color:#2DD4BF;font-weight:700">Baixar atualização</a>' +
+        ' <span style="color:#7d93ad">· desinstale a antiga antes, se pedir</span>' +
+        ' <button id="sn-upd-x" style="float:right;background:none;border:none;color:#9fb3c8;font-size:18px">×</button>';
+      document.body.appendChild(bar);
+      document.getElementById('sn-upd-x').onclick = function () {
+        localStorage.setItem(KEY, apk.updated_at);
+        bar.remove();
+      };
+    })
+    .catch(function () {});
+})();
+</script>
