@@ -1,6 +1,6 @@
 # karllos.log
 
-Meu blog pessoal sobre Linux, KDE e sistemas atômicos e qualquer outra coisa que me interesse — simples e
+Meu blog pessoal sobre Linux, KDE, sistemas atômicos e qualquer outra coisa que me interesse — simples e
 direto, do jeito que gosto de escrever.
 
 🌐 **No ar:** https://karll0s.github.io/karllos.log/
