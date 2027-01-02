@@ -1,6 +1,6 @@
 # Compila o APK Android (Capacitor) e publica na release fixa "android",
 # para o link de download ser estável:
-# https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk
+# https://github.com/karll0s/karllos.log/releases/download/android/karllos-log.apk
 #
 # O app carrega o site ao vivo (server.url no capacitor.config.json),
 # então post novo aparece sem precisar de APK novo. A pasta android/
@@ -85,13 +85,13 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Renomear APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk simples-nerd.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk karllos-log.apk
 
       - name: Publicar APK como artefato
         uses: actions/upload-artifact@v7
         with:
-          name: simples-nerd-apk
-          path: simples-nerd.apk
+          name: karllos-log-apk
+          path: karllos-log.apk
 
       - name: Publicar APK na release "android"
         env:
@@ -102,10 +102,10 @@ jobs:
 
           Assinado com a chave de debug do CI: ao atualizar, pode ser preciso desinstalar o app antes."
           if gh release view android > /dev/null 2>&1; then
-            gh release upload android simples-nerd.apk --clobber
+            gh release upload android karllos-log.apk --clobber
             gh release edit android --title "karllos.log Android v$VERSION" --notes "$NOTES" --prerelease
           else
-            gh release create android simples-nerd.apk \
+            gh release create android karllos-log.apk \
               --target "$GITHUB_SHA" \
               --title "karllos.log Android v$VERSION" \
               --notes "$NOTES" \
