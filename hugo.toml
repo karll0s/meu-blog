@@ -13,7 +13,7 @@ enableEmoji = true
 
 [params]
   author = "Karllos"
-  description = "Linux, KDE e sistemas atômicos — o blog do Karllos, criador do kaurora."
+  description = "Linux, KDE e sistemas atômicos — meu blog, onde escrevo sobre o kaurora, meu sistema pessoal."
   defaultTheme = "dark"
   ShowReadingTime = true
   ShowShareButtons = true
