@@ -98,16 +98,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="$(node -p "require('./package.json').version")"
-          NOTES="APK do Simples Nerd v$VERSION (compilado do commit $GITHUB_SHA). O app carrega o blog ao vivo, então está sempre atualizado.
+          NOTES="APK do karllos.log v$VERSION (compilado do commit $GITHUB_SHA). O app carrega o blog ao vivo, então está sempre atualizado.
 
           Assinado com a chave de debug do CI: ao atualizar, pode ser preciso desinstalar o app antes."
           if gh release view android > /dev/null 2>&1; then
             gh release upload android simples-nerd.apk --clobber
-            gh release edit android --title "Simples Nerd Android v$VERSION" --notes "$NOTES" --prerelease
+            gh release edit android --title "karllos.log Android v$VERSION" --notes "$NOTES" --prerelease
           else
             gh release create android simples-nerd.apk \
               --target "$GITHUB_SHA" \
-              --title "Simples Nerd Android v$VERSION" \
+              --title "karllos.log Android v$VERSION" \
               --notes "$NOTES" \
               --prerelease
           fi
