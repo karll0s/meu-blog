@@ -1,6 +1,6 @@
 baseURL = "https://karll0s.github.io/meu-blog/"
 defaultContentLanguage = "pt-br"
-title = "Simples Nerd"
+title = "karllos.log"
 theme = "PaperMod"
 enableEmoji = true
 

@@ -2,7 +2,7 @@
   "name": "simples-nerd",
   "private": true,
   "version": "1.0.0",
-  "description": "Simples Nerd — blog do Karllos sobre Linux, KDE e sistemas atômicos (Hugo + PaperMod), com PWA e APK Android via Capacitor.",
+  "description": "karllos.log — blog do Karllos sobre Linux, KDE e sistemas atômicos (Hugo + PaperMod), com PWA e APK Android via Capacitor.",
   "homepage": "https://karll0s.github.io/meu-blog/",
   "scripts": {
     "android:sync": "cap sync android"

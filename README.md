@@ -1,11 +1,11 @@
 
-# Simples Nerd
+# karllos.log
 
 Um espaço pessoal para compartilhar ideias, experiências e descobertas sobre Linux, tecnologia e o universo nerd.
 
 ## Sobre
 
-O Simples Nerd é meu blog pessoal, criado para registrar aprendizados, compartilhar conhecimentos e escrever sobre assuntos que despertam minha curiosidade.
+O karllos.log é meu blog pessoal, criado para registrar aprendizados, compartilhar conhecimentos e escrever sobre assuntos que despertam minha curiosidade.
 
 Aqui você encontrará conteúdos sobre:
 
@@ -53,7 +53,7 @@ O blog utiliza o GitHub Pages para disponibilizar seu conteúdo.
 ## App (PWA e Android)
 
 O blog é um **PWA instalável**: pelo navegador do celular, use
-"Adicionar à tela inicial" / "Instalar app" para ter o Simples Nerd com
+"Adicionar à tela inicial" / "Instalar app" para ter o karllos.log com
 ícone próprio, tela cheia e leitura offline dos posts já visitados.
 
 Também há um **APK Android** (Capacitor, carrega o site ao vivo, sempre
@@ -63,7 +63,7 @@ preciso desinstalar a versão anterior antes.
 
 ## Acesse
 
-🌐 [Simples Nerd](https://karll0s.github.io/meu-blog/)
+🌐 [karllos.log](https://karll0s.github.io/meu-blog/)
 
 ---
 
