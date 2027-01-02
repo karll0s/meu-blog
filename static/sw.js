@@ -2,7 +2,7 @@
 // Páginas HTML: network-first (conteúdo sempre atual quando há rede),
 // com fallback para o cache — leitura offline do que já foi visitado.
 // Assets estáticos e imagens: cache-first.
-const CACHE = "simples-nerd-v1";
+const CACHE = "karllos-log-v1";
 const CORE = ["/karllos.log/", "/karllos.log/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

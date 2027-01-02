@@ -32,7 +32,7 @@ cheia e leitura offline dos posts já visitados.
 
 Também há um **APK Android** (Capacitor, carrega o site ao vivo, sempre
 atualizado, com aviso dentro do app quando sai versão nova):
-[baixar o APK](https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk).
+[baixar o APK](https://github.com/karll0s/karllos.log/releases/download/android/karllos-log.apk).
 Ele é assinado com a chave de debug do CI, então ao atualizar pode ser
 preciso desinstalar a versão anterior antes.
 

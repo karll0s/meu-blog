@@ -2,7 +2,7 @@
   <a href="https://github.com/karll0s" target="_blank" rel="noopener">GitHub</a>
   <a href="https://github.com/karll0s/kaurora" target="_blank" rel="noopener">kaurora</a>
   <a href="https://karll0s.github.io/planner-universitario/" target="_blank" rel="noopener">Planner Universitário</a>
-  <a href="https://github.com/karll0s/karllos.log/releases/download/android/simples-nerd.apk">APK do blog</a>
+  <a href="https://github.com/karll0s/karllos.log/releases/download/android/karllos-log.apk">APK do blog</a>
   <a href="/karllos.log/index.xml">RSS</a>
 </nav>
 <script>
@@ -17,7 +17,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
-      var apk = rel.assets.filter(function (a) { return a.name === 'simples-nerd.apk'; })[0];
+      var apk = rel.assets.filter(function (a) { return a.name === 'karllos-log.apk'; })[0];
       if (!apk) return;
       var seen = localStorage.getItem(KEY);
       if (!seen) { localStorage.setItem(KEY, apk.updated_at); return; }
