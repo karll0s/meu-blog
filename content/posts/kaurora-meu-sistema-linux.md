@@ -1,6 +1,7 @@
 ---
 title: "kaurora: meu sistema Linux pessoal"
 date: 2027-01-01
+lastmod: 2027-01-02
 draft: false
 tags: ["linux", "kde", "aurora", "universal-blue", "bluebuild", "sistemas-atomicos"]
 categories: ["Linux"]
@@ -39,7 +40,7 @@ receita = canal (estável / mais recente / DX) + comum + host + perfil
 - **comum**: tudo que compartilho entre máquinas — aplicativos, identidade,
   ajustes de energia, snapshots
 - **host**: o específico de cada máquina (hoje, meu ThinkPad T14)
-- **perfil/dotfiles**: conjuntos opcionais que posso ligar e desligar
+- **perfil/dotfiles**: minhas configurações pessoais (chezmoi opcional, pra quem quiser ligar)
 
 Isso gera seis variantes publicadas, e adicionar uma máquina nova é só
 criar um arquivo de host.

@@ -1,6 +1,7 @@
 ---
 title: "Planner Universitário: o app que fiz pra organizar minha faculdade"
 date: 2027-01-01
+lastmod: 2027-01-02
 draft: false
 description: "Como criei o Planner Universitário, um app web e Android pra organizar matérias, horários, tarefas e notas — e a reorganização mobile-first que fiz nele."
 tags: ["react", "firebase", "web", "android", "produtividade", "projetos"]
@@ -60,10 +61,11 @@ faculdade.
 
 E agora ele também é um **app Android de verdade**: empacotei o mesmo código
 com [Capacitor](https://capacitorjs.com/) e o APK é compilado
-automaticamente pelo GitHub Actions a cada atualização, publicado na
+pelo GitHub Actions (workflow manual ou tag de versão), publicado na
 [release do repositório](https://github.com/karll0s/planner-universitario/releases/tag/android).
 É o mesmo app, com a mesma conta e os mesmos dados sincronizando entre o
-site e o celular. Por enquanto o APK é assinado com a chave de debug do CI
+site e o celular — e ele avisa dentro do app quando sai uma versão nova
+do APK. Por enquanto o APK é assinado com a chave de debug do CI
 (atualizar pode pedir desinstalar antes, sem perder os dados); assinatura de
 release e Play Store ficam pra depois.
 
