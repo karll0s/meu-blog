@@ -1,71 +1,67 @@
-
 # karllos.log
 
-Um espaço pessoal para compartilhar ideias, experiências e descobertas sobre Linux, tecnologia e o universo nerd.
+Blog pessoal do Karllos sobre Linux, KDE e sistemas atômicos — simples e
+direto, do jeito que ele gosta de escrever. (Antes se chamava Simples Nerd;
+o repo e o endereço continuam os mesmos.)
 
-## Sobre
+🌐 **No ar:** https://karll0s.github.io/meu-blog/
 
-O karllos.log é meu blog pessoal, criado para registrar aprendizados, compartilhar conhecimentos e escrever sobre assuntos que despertam minha curiosidade.
+## Posts atuais
 
-Aqui você encontrará conteúdos sobre:
+- [kaurora: meu sistema Linux pessoal](https://karll0s.github.io/meu-blog/posts/kaurora-meu-sistema-linux/) — o sistema atômico/imutável com KDE que ele constrói sobre o Aurora (Universal Blue).
+- [Planner Universitário: o app que fiz pra organizar minha faculdade](https://karll0s.github.io/meu-blog/posts/planner-universitario/) — o app web e Android (APK) de matérias, horários, tarefas e notas.
+- [Guia Completo de Instalação do Arch Linux](https://karll0s.github.io/meu-blog/posts/guia-instalacao-arch-linux/) — instalação manual do Arch, atualizada para 2027.
 
-- 🐧 Linux e distribuições.
-- 💻 Tecnologia e software livre.
-- 🛠️ Experimentos, ferramentas e tutoriais.
-- 🧠 Curiosidades e descobertas.
-- 🎮 Outros assuntos do universo nerd.
+## Como o blog é
 
-## Tecnologias
-
-- [Hugo](https://gohugo.io/) — gerador de sites estáticos.
-- [PaperMod](https://github.com/adityatelange/hugo-PaperMod) — tema utilizado.
-- Markdown — criação dos artigos.
-- GitHub Pages — publicação do site.
-
-## Executar localmente
-
-1. Instale o [Hugo](https://gohugo.io/installation/).
-
-2. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/karll0s/meu-blog.git
-   ```
-
-3. Entre na pasta:
-
-   ```bash
-   cd meu-blog
-   ```
-
-4. Inicie o servidor local:
-
-   ```bash
-   hugo server -D
-   ```
-
-5. Acesse `http://localhost:1313`.
-
-## Publicação
-
-O blog utiliza o GitHub Pages para disponibilizar seu conteúdo.
+- [Hugo](https://gohugo.io/) (versão fixada no deploy: 0.174.0) com o tema
+  [PaperMod](https://github.com/adityatelange/hugo-PaperMod) vendorizado em
+  `themes/PaperMod`, com ajustes próprios de compatibilidade e visual.
+- Tema escuro navy/teal, **mobile-first**, com busca, páginas de Tags e
+  Arquivo, RSS e menu Posts / Tags / Arquivo / Buscar / Sobre.
+- Posts em Markdown em `content/posts/`, imagens em `static/img/`.
+- Publicação automática: todo push na `main` dispara o workflow de deploy,
+  que compila com Hugo e publica no GitHub Pages (limpando o destino a cada
+  build, para post apagado não continuar no ar).
 
 ## App (PWA e Android)
 
-O blog é um **PWA instalável**: pelo navegador do celular, use
-"Adicionar à tela inicial" / "Instalar app" para ter o karllos.log com
-ícone próprio, tela cheia e leitura offline dos posts já visitados.
+O blog é um **PWA instalável**: pelo navegador do celular, use "Adicionar à
+tela inicial" / "Instalar app" para ter o karllos.log com ícone próprio, tela
+cheia e leitura offline dos posts já visitados.
 
 Também há um **APK Android** (Capacitor, carrega o site ao vivo, sempre
-atualizado): [baixar simples-nerd.apk](https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk).
+atualizado, com aviso dentro do app quando sai versão nova):
+[baixar o APK](https://github.com/karll0s/meu-blog/releases/download/android/simples-nerd.apk).
 Ele é assinado com a chave de debug do CI, então ao atualizar pode ser
 preciso desinstalar a versão anterior antes.
 
-## Acesse
+## Estrutura
 
-🌐 [karllos.log](https://karll0s.github.io/meu-blog/)
+```
+content/posts/    os posts (Markdown)
+content/sobre.md  página Sobre
+static/img/       capas e imagens dos posts
+themes/PaperMod/  tema (vendorizado, com ajustes)
+hugo.toml         configuração do site (pt-BR)
+.github/workflows/  deploy automático (e build do APK)
+```
 
----
+## Rodar localmente
 
-Feito com curiosidade, tecnologia
-e vontade de aprender.
+Pré-requisito: [Hugo](https://gohugo.io/installation/) (a versão do deploy é
+a 0.174.0; versões muito diferentes podem quebrar o tema).
+
+```bash
+git clone https://github.com/karll0s/meu-blog.git
+cd meu-blog
+hugo server -D
+```
+
+Depois abra http://localhost:1313/meu-blog/.
+
+## Novo post
+
+Crie um Markdown em `content/posts/` com o front matter dos posts existentes
+(título, data, descrição, tags e capa em `static/img/`), commite e dê push na
+`main` — o deploy publica sozinho.
